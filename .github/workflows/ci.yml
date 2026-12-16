@@ -24,9 +24,9 @@ jobs:
       pull-requests: write
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
     - name: Create .netrc file with credentials to download binaries from SAP RSBC
-      uses: bcomnes/netrc-creds@v3
+      uses: bcomnes/netrc-creds@ea8a329dd2c795ccb141d4d202abade005c6624c # v3.0.2
       with:
         machine: rbsc.repositories.cloud.sap
         login: 0000202418-iossdk
@@ -35,7 +35,7 @@ jobs:
       run: brew install xcodegen
     - name: Get changed files
       id: changed-files
-      uses: tj-actions/changed-files@v46
+      uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
       if: github.event_name != 'workflow_dispatch'
       with:
         json: true
@@ -55,7 +55,7 @@ jobs:
         echo "determinedFrameworkVersion=$relevantVersion" >> $GITHUB_ENV
     - name: Comment on PR if no framework version can be determined
       if: github.event_name == 'pull_request' && env.determinedFrameworkVersion == '9.0.1'
-      uses: actions/github-script@v6
+      uses: actions/github-script@00f12e3e20659f42342b1c0226afda7f7c042325 # v6
       with:
         script: |
           github.rest.issues.createComment({
