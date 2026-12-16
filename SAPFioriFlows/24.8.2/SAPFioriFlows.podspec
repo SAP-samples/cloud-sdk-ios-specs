@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP BTP SDK for iOS - SAPFioriFlows Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900007915/ios/SAPFioriFlows/24.8.2/SAPFioriFlows-24.8.2-Release.xcframework.zip' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900007915/ios/SAPFioriFlows/24.8.2/SAPFioriFlows-24.8.2-Release.xcframework.zip', :sha256 => '8669283f23f50797d3a9a2fa74b85359b21df1f3a7b1676a1e017a60bf6d07dc' }
     spec.vendored_frameworks  = 'SAPFioriFlows.xcframework'
     spec.framework            = 'SAPFioriFlows'
     spec.dependency  'SAPCommon', '24.8.2'

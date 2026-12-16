@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP Cloud Platform SDK for iOS - SAPFioriFlows Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900004394/com/sap/mobile/platform/client/hcp/sdk/ios/flows/SAPFioriFlows/4.0.15/SAPFioriFlows-4.0.15-Release-fat.zip' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900004394/com/sap/mobile/platform/client/hcp/sdk/ios/flows/SAPFioriFlows/4.0.15/SAPFioriFlows-4.0.15-Release-fat.zip', :sha256 => 'b29914bf8a50262a57d0ce18842556f439af879b7af7d433dd7355b87d9f9f80' }
     spec.vendored_frameworks  = 'SAPFioriFlows.framework'
     spec.framework            = 'SAPFioriFlows'
     spec.dependency  'SAPFiori', '4.0.16'

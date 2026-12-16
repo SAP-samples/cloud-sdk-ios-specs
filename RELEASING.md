@@ -20,6 +20,14 @@ To replace the iOS release version information in all `.podspec` files which wer
 make replace_in_specs OLD=14.0 NEW=13.0 IN_VERSION=6.1.0
 ```
 
+To add `:sha256` integrity digests to the new podspecs (**required; requires netrc**)
+
+```bash
+make add_sha256 VERSION=6.1.0 ROOT_URL=https://rbsc.repositories.cloud.sap/nexus3/repository/<nexus-repo-id>/ios
+```
+
+This downloads each xcframework zip, computes its SHA256, and patches `spec.source` in-place so CocoaPods can verify the download. The `ROOT_URL` must point to the Nexus repository that hosts the release artifacts for the given version — check the existing podspecs for the correct repo ID.
+
 To download the zip files (for verification; **requires netrc**)
 
 ```bash
