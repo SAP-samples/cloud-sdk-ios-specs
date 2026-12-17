@@ -45,7 +45,7 @@ jobs:
       env:
         ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
       run: |
-        relevantVersion=25.4.0 # safeguard in case no podspec file(s) were changed
+        relevantVersion=26.8.0 # safeguard in case no podspec file(s) were changed
         while IFS= read -r file; do
           lastVersion=$(echo "${file}" | cut -d / -f 2)
           [[ $lastVersion =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && relevantVersion=$lastVersion
@@ -157,7 +157,7 @@ jobs:
         elif [ "$frameworkVersion" = "26.8" ]; then
           neededXcode="Xcode_26.6"
         else
-          neededXcode="Xcode_16.3"  # Default fallback
+          neededXcode="Xcode_26.6"  # Default fallback
         fi
         echo "neededXcode=$neededXcode" >> $GITHUB_ENV
     - name: "Set Xcode version"
