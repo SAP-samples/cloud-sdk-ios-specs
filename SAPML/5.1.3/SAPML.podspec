@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP Cloud Platform SDK for iOS - SAPML Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900004651/com/sap/mobile/platform/client/hcp/sdk/ios/uireuse/SAPML/5.1.3/SAPML-5.1.3-Release-xcframework.zip' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900004651/com/sap/mobile/platform/client/hcp/sdk/ios/uireuse/SAPML/5.1.3/SAPML-5.1.3-Release-xcframework.zip', :sha256 => '9699671a414bb0b5979c32781b0f157bba9cdcba97fc3d83c1157254fb73b18e' }
     spec.vendored_frameworks  = "#{spec.name}.xcframework"
     spec.framework            = "#{spec.name}"
     spec.dependency  'SAPCommon', "#{spec.version}"

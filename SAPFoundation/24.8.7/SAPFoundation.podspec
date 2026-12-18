@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP BTP SDK for iOS - SAPFoundation Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900007915/ios/SAPFoundation/24.8.7/SAPFoundation-24.8.7-Release.xcframework.zip' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900007915/ios/SAPFoundation/24.8.7/SAPFoundation-24.8.7-Release.xcframework.zip', :sha256 => '3ba52422dbc4864722b76900df2256df906b37bba06c3bba043854497f284dc9' }
     spec.vendored_frameworks  = 'SAPFoundation.xcframework'
     spec.framework            = 'SAPFoundation'
     spec.dependency  'SAPCommon', '24.8.7'

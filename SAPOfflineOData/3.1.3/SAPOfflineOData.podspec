@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
   spec.authors              = 'SAP SE'
   spec.summary              = 'SAP CP SDK for iOS - SAPOfflineOData'
   spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOfflineOData/3.1.300/SAPOfflineOData-3.1.300-Release-fat.zip' }
+  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOfflineOData/3.1.300/SAPOfflineOData-3.1.300-Release-fat.zip', :sha256 => '8aabe26bc1a7b7835ecf17f0726cfd6c8fcc548a323357933c9f88c5b9c2691c' }
   spec.vendored_frameworks  = 'SAPOfflineOData.framework'
   spec.framework            = 'SAPOfflineOData'
   spec.dependency           'SAPCommon', '3.1.3'

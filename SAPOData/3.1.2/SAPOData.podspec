@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
   spec.authors              = 'SAP SE'
   spec.summary              = 'SAP CP SDK for iOS - SAPOData'
   spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOData/3.1.200/SAPOData-3.1.200-Release-fat.zip' }
+  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOData/3.1.200/SAPOData-3.1.200-Release-fat.zip', :sha256 => '06276a5d04ee1551d4185c71912f6f8781a4b6a0f1c043b305a416df4a3c6a40' }
   spec.vendored_frameworks  = 'SAPOData.framework'
   spec.framework            = 'SAPOData'
   spec.dependency           'SAPCommon', '3.1.2'

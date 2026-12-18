@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
   spec.authors              = 'SAP SE'
   spec.summary              = 'SAP CP SDK for iOS - SAPCommon'
   spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPCommon/3.1.200/SAPCommon-3.1.200-Release-fat.zip' }
+  spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73555000100900003122/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPCommon/3.1.200/SAPCommon-3.1.200-Release-fat.zip', :sha256 => '47ee6ade35ddc0b0812bec13f0787e3746b86c8c1d46086483b4f8498b7a57d4' }
   spec.vendored_frameworks  = 'SAPCommon.framework'
   spec.framework            = 'SAPCommon'
   spec.license              = { :type => 'SAP Developer License', :text => <<-LICENSE

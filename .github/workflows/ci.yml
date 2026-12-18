@@ -24,9 +24,9 @@ jobs:
       pull-requests: write
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
     - name: Create .netrc file with credentials to download binaries from SAP RSBC
-      uses: bcomnes/netrc-creds@v3
+      uses: bcomnes/netrc-creds@ea8a329dd2c795ccb141d4d202abade005c6624c # v3.0.2
       with:
         machine: rbsc.repositories.cloud.sap
         login: 0000202418-iossdk
@@ -35,23 +35,27 @@ jobs:
       run: brew install xcodegen
     - name: Get changed files
       id: changed-files
-      uses: tj-actions/changed-files@v46
+      uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
       if: github.event_name != 'workflow_dispatch'
+      with:
+        json: true
     - name: Determine relevant podspec versions (based on changed files)
       id: frameworkVersion
       if: github.event_name != 'workflow_dispatch'
+      env:
+        ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
       run: |
-        relevantVersion=25.4.0 # safeguard in case no podspec file(s) were changed
-        for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
-          lastVersion=`echo ${file} | cut -d / -f 2`
-          [[ $lastVersion == [0-9]* ]] && relevantVersion=$lastVersion
+        relevantVersion=26.8.0 # safeguard in case no podspec file(s) were changed
+        while IFS= read -r file; do
+          lastVersion=$(echo "${file}" | cut -d / -f 2)
+          [[ $lastVersion =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && relevantVersion=$lastVersion
           echo "File checked: ${file}."
-        done
+        done < <(echo "$ALL_CHANGED_FILES" | jq -r '.[]')
         echo ${relevantVersion}
         echo "determinedFrameworkVersion=$relevantVersion" >> $GITHUB_ENV
     - name: Comment on PR if no framework version can be determined
       if: github.event_name == 'pull_request' && env.determinedFrameworkVersion == '9.0.1'
-      uses: actions/github-script@v6
+      uses: actions/github-script@00f12e3e20659f42342b1c0226afda7f7c042325 # v6
       with:
         script: |
           github.rest.issues.createComment({
@@ -60,12 +64,27 @@ jobs:
               repo: context.repo.repo,
               body: '🚨 Cannot determine relevant framework version'
           })
+    - name: Validate workflow_dispatch inputs
+      if: github.event_name == 'workflow_dispatch'
+      run: |
+        frameworkVersion='${{ github.event.inputs.frameworkVersion }}'
+        iOSVersion='${{ github.event.inputs.iOSVersion }}'
+        if [[ ! "$frameworkVersion" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: frameworkVersion '$frameworkVersion' does not match expected format X.Y.Z"
+          exit 1
+        fi
+        if [[ ! "$iOSVersion" =~ ^[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: iOSVersion '$iOSVersion' does not match expected format X.Y"
+          exit 1
+        fi
+        echo "validatedFrameworkVersion=$frameworkVersion" >> $GITHUB_ENV
+        echo "validatedIOSVersion=$iOSVersion" >> $GITHUB_ENV
     - name: Determine iOSVersion
       id: iOSVersion
       if: github.event_name != 'workflow_dispatch'
       run: |
-        frameworkVersion=${{ env.determinedFrameworkVersion }}
-        majorMinorVersion=$(echo $frameworkVersion | cut -d '.' -f 1-2)
+        frameworkVersion="$determinedFrameworkVersion"
+        majorMinorVersion=$(echo "$frameworkVersion" | cut -d '.' -f 1-2)
         if [ "$majorMinorVersion" = "24.12" ] || [ "$majorMinorVersion" = "25.4" ] || [ "$majorMinorVersion" = "25.8" ]; then
           iOSVersion="17.0"
         elif [ "$majorMinorVersion" = "25.11" ] || [ "$majorMinorVersion" = "26.1" ] || [ "$majorMinorVersion" = "26.4" ] || [ "$majorMinorVersion" = "26.8" ]; then
@@ -78,39 +97,43 @@ jobs:
         echo "majorMinorVersion=$majorMinorVersion" >> $GITHUB_ENV
         echo "Framework version: $frameworkVersion -> iOS version: $iOSVersion"
         echo "iOSVersion=$iOSVersion" >> $GITHUB_ENV
-        
+
     - name: Create Podfile with latest podspecs
       if: github.event_name != 'workflow_dispatch'
       run: |
+        frameworkVersion="$determinedFrameworkVersion"
+        iOSVersion="$iOSVersion"
         cd .testing
         rm Podfile
-        echo "platform :ios, '${{ env.iOSVersion }}'" >> Podfile
+        echo "platform :ios, '$iOSVersion'" >> Podfile
         echo "use_frameworks!" >> Podfile
         echo "target 'TestApp' do" >> Podfile
-        echo " pod 'SAPCommon', :podspec => '../SAPCommon/${{ env.determinedFrameworkVersion }}/SAPCommon.podspec'" >> Podfile
-        echo " pod 'SAPFoundation', :podspec => '../SAPFoundation/${{ env.determinedFrameworkVersion }}/SAPFoundation.podspec'" >> Podfile
-        echo " pod 'SAPFiori', :podspec => '../SAPFiori/${{ env.determinedFrameworkVersion }}/SAPFiori.podspec'" >> Podfile
-        echo " pod 'SAPFioriFlows', :podspec => '../SAPFioriFlows/${{ env.determinedFrameworkVersion }}/SAPFioriFlows.podspec'" >> Podfile
-        echo " pod 'SAPOData', :podspec => '../SAPOData/${{ env.determinedFrameworkVersion }}/SAPOData.podspec'" >> Podfile
-        echo " pod 'SAPOfflineOData', :podspec => '../SAPOfflineOData/${{ env.determinedFrameworkVersion }}/SAPOfflineOData.podspec'" >> Podfile
-        echo " pod 'SAPML', :podspec => '../SAPML/${{ env.determinedFrameworkVersion }}/SAPML.podspec'" >> Podfile
+        echo " pod 'SAPCommon', :podspec => '../SAPCommon/$frameworkVersion/SAPCommon.podspec'" >> Podfile
+        echo " pod 'SAPFoundation', :podspec => '../SAPFoundation/$frameworkVersion/SAPFoundation.podspec'" >> Podfile
+        echo " pod 'SAPFiori', :podspec => '../SAPFiori/$frameworkVersion/SAPFiori.podspec'" >> Podfile
+        echo " pod 'SAPFioriFlows', :podspec => '../SAPFioriFlows/$frameworkVersion/SAPFioriFlows.podspec'" >> Podfile
+        echo " pod 'SAPOData', :podspec => '../SAPOData/$frameworkVersion/SAPOData.podspec'" >> Podfile
+        echo " pod 'SAPOfflineOData', :podspec => '../SAPOfflineOData/$frameworkVersion/SAPOfflineOData.podspec'" >> Podfile
+        echo " pod 'SAPML', :podspec => '../SAPML/$frameworkVersion/SAPML.podspec'" >> Podfile
         echo "end" >> Podfile
         cat Podfile
     - name: Create Podfile with version specified manually
       if: github.event_name == 'workflow_dispatch'
       run: |
+        frameworkVersion="$validatedFrameworkVersion"
+        iOSVersion="$validatedIOSVersion"
         cd .testing
         rm Podfile
-        echo "platform :ios, '${{ github.event.inputs.iOSVersion }}'" >> Podfile
+        echo "platform :ios, '$iOSVersion'" >> Podfile
         echo "use_frameworks!" >> Podfile
         echo "target 'TestApp' do" >> Podfile
-        echo " pod 'SAPCommon', :podspec => '../SAPCommon/${{ github.event.inputs.frameworkVersion }}/SAPCommon.podspec'" >> Podfile
-        echo " pod 'SAPFoundation', :podspec => '../SAPFoundation/${{ github.event.inputs.frameworkVersion }}/SAPFoundation.podspec'" >> Podfile
-        echo " pod 'SAPFiori', :podspec => '../SAPFiori/${{ github.event.inputs.frameworkVersion }}/SAPFiori.podspec'" >> Podfile
-        echo " pod 'SAPFioriFlows', :podspec => '../SAPFioriFlows/${{ github.event.inputs.frameworkVersion }}/SAPFioriFlows.podspec'" >> Podfile
-        echo " pod 'SAPOData', :podspec => '../SAPOData/${{ github.event.inputs.frameworkVersion }}/SAPOData.podspec'" >> Podfile
-        echo " pod 'SAPOfflineOData', :podspec => '../SAPOfflineOData/${{ github.event.inputs.frameworkVersion }}/SAPOfflineOData.podspec'" >> Podfile
-        echo " pod 'SAPML', :podspec => '../SAPML/${{ github.event.inputs.frameworkVersion }}/SAPML.podspec'" >> Podfile
+        echo " pod 'SAPCommon', :podspec => '../SAPCommon/$frameworkVersion/SAPCommon.podspec'" >> Podfile
+        echo " pod 'SAPFoundation', :podspec => '../SAPFoundation/$frameworkVersion/SAPFoundation.podspec'" >> Podfile
+        echo " pod 'SAPFiori', :podspec => '../SAPFiori/$frameworkVersion/SAPFiori.podspec'" >> Podfile
+        echo " pod 'SAPFioriFlows', :podspec => '../SAPFioriFlows/$frameworkVersion/SAPFioriFlows.podspec'" >> Podfile
+        echo " pod 'SAPOData', :podspec => '../SAPOData/$frameworkVersion/SAPOData.podspec'" >> Podfile
+        echo " pod 'SAPOfflineOData', :podspec => '../SAPOfflineOData/$frameworkVersion/SAPOfflineOData.podspec'" >> Podfile
+        echo " pod 'SAPML', :podspec => '../SAPML/$frameworkVersion/SAPML.podspec'" >> Podfile
         echo "end" >> Podfile
         cat Podfile
     - name: "Displays Xcode current version"
@@ -119,7 +142,7 @@ jobs:
       run: ls /Applications | grep Xcode
     - name: Determine Xcode version based on iOS version
       run: |
-        frameworkVersion=${{ env.majorMinorVersion }}
+        frameworkVersion="$majorMinorVersion"
         echo "Framework major.minor version: $frameworkVersion"
         if [ "$frameworkVersion" = "25.8" ] || [ "$frameworkVersion" = "25.4" ]; then
           neededXcode="Xcode_16.3"
@@ -134,7 +157,7 @@ jobs:
         elif [ "$frameworkVersion" = "26.8" ]; then
           neededXcode="Xcode_26.6"
         else
-          neededXcode="Xcode_16.3"  # Default fallback
+          neededXcode="Xcode_26.6"  # Default fallback
         fi
         echo "neededXcode=$neededXcode" >> $GITHUB_ENV
     - name: "Set Xcode version"
@@ -151,7 +174,7 @@ jobs:
     - name: Build test application (which uses the frameworks)
       run: |
         cd .testing
-        frameworkVersion=${{ env.majorMinorVersion }}
+        frameworkVersion="$majorMinorVersion"
         echo "Framework major.minor version: $frameworkVersion"
         if [ "$frameworkVersion" = "26.1" ] || [ "$frameworkVersion" = "26.4" ] || [ "$frameworkVersion" = "26.8" ]; then
           echo "Building for arm64 only (framework 26.1, 26.4 or 26.8)"
