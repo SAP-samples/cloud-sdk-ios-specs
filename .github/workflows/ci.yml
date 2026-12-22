@@ -21,18 +21,18 @@ jobs:
     runs-on: macos-26
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: write  # required for PR comment step only
 
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
     - name: Create .netrc file with credentials to download binaries from SAP RSBC
-      uses: bcomnes/netrc-creds@ea8a329dd2c795ccb141d4d202abade005c6624c # v3.0.2
-      with:
-        machine: rbsc.repositories.cloud.sap
-        login: 0000202418-iossdk
-        password: ${{ secrets.RSBC_USER_BASICAUTH_PWD }}
+      env:
+        RSBC_PASSWORD: ${{ secrets.RSBC_USER_BASICAUTH_PWD }}
+      run: |
+        umask 077
+        printf 'machine rbsc.repositories.cloud.sap login 0000202418-iossdk password %s\n' "${RSBC_PASSWORD}" > ~/.netrc
     - name: Install required tools
-      run: brew install xcodegen
+      run: brew install xcodegen # no versioned formula available; installs latest (2.49.1 as of 12/2026)
     - name: Get changed files
       id: changed-files
       uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
@@ -66,19 +66,20 @@ jobs:
           })
     - name: Validate workflow_dispatch inputs
       if: github.event_name == 'workflow_dispatch'
+      env:
+        FRAMEWORK_VERSION: ${{ github.event.inputs.frameworkVersion }}
+        IOS_VERSION: ${{ github.event.inputs.iOSVersion }}
       run: |
-        frameworkVersion='${{ github.event.inputs.frameworkVersion }}'
-        iOSVersion='${{ github.event.inputs.iOSVersion }}'
-        if [[ ! "$frameworkVersion" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-          echo "ERROR: frameworkVersion '$frameworkVersion' does not match expected format X.Y.Z"
+        if [[ ! "$FRAMEWORK_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: frameworkVersion does not match expected format X.Y.Z"
           exit 1
         fi
-        if [[ ! "$iOSVersion" =~ ^[0-9]+\.[0-9]+$ ]]; then
-          echo "ERROR: iOSVersion '$iOSVersion' does not match expected format X.Y"
+        if [[ ! "$IOS_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: iOSVersion does not match expected format X.Y"
           exit 1
         fi
-        echo "validatedFrameworkVersion=$frameworkVersion" >> $GITHUB_ENV
-        echo "validatedIOSVersion=$iOSVersion" >> $GITHUB_ENV
+        echo "validatedFrameworkVersion=$FRAMEWORK_VERSION" >> "$GITHUB_ENV"
+        echo "validatedIOSVersion=$IOS_VERSION" >> "$GITHUB_ENV"
     - name: Determine iOSVersion
       id: iOSVersion
       if: github.event_name != 'workflow_dispatch'

@@ -54,10 +54,10 @@ add_sha256: # e.g. make add_sha256 VERSION=26.8.4 ROOT_URL=https://rbsc.reposito
 	rm $(TMPDIR)/SAPOfflineOData.zip
 	rmdir $(TMPDIR)
 download_zips: # e.g. make download_zips VERSION=6.1.0
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPCommon/$(VERSION)/SAPCommon-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPFoundation/$(VERSION)/SAPFoundation-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/uireuse/SAPFiori/$(VERSION)/SAPFiori-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/flows/SAPFioriFlows/$(VERSION)/SAPFioriFlows-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/uireuse/SAPML/$(VERSION)/SAPML-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOData/$(VERSION)/SAPOData-$(VERSION)-Release-xcframework.zip -netrc
-	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900005307dev/com/sap/mobile/platform/client/hcp/sdk/ios/foundation/SAPOfflineOData/$(VERSION)/SAPOfflineOData-$(VERSION)-Release-xcframework.zip -netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPCommon/$(VERSION)/SAPCommon-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPFoundation/$(VERSION)/SAPFoundation-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPFiori/$(VERSION)/SAPFiori-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPFioriFlows/$(VERSION)/SAPFioriFlows-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPML/$(VERSION)/SAPML-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPOData/$(VERSION)/SAPOData-$(VERSION)-Release.xcframework.zip --netrc
+	curl -LO https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPOfflineOData/$(VERSION)/SAPOfflineOData-$(VERSION)-Release.xcframework.zip --netrc

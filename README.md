@@ -72,6 +72,12 @@ machine rbsc.repositories.cloud.sap
 
 The **netrc** credential technique is a stand **cURL** API.  For complete documentation, see [gnu.org](https://www.gnu.org/software/inetutils/manual/html_node/The-_002enetrc-file.html).
 
+> **Security note:** Restrict access to your `~/.netrc` file so that only your user account can read it:
+> ```
+> chmod 600 ~/.netrc
+> ```
+> Never commit this file or share its contents. Rotate your credentials if you suspect they have been exposed.
+
 # Usage
 
 ## Supported SAP Binary Dependencies (pods)
