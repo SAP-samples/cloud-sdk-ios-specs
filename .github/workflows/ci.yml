@@ -66,19 +66,20 @@ jobs:
           })
     - name: Validate workflow_dispatch inputs
       if: github.event_name == 'workflow_dispatch'
+      env:
+        FRAMEWORK_VERSION: ${{ github.event.inputs.frameworkVersion }}
+        IOS_VERSION: ${{ github.event.inputs.iOSVersion }}
       run: |
-        frameworkVersion='${{ github.event.inputs.frameworkVersion }}'
-        iOSVersion='${{ github.event.inputs.iOSVersion }}'
-        if [[ ! "$frameworkVersion" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-          echo "ERROR: frameworkVersion '$frameworkVersion' does not match expected format X.Y.Z"
+        if [[ ! "$FRAMEWORK_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: frameworkVersion does not match expected format X.Y.Z"
           exit 1
         fi
-        if [[ ! "$iOSVersion" =~ ^[0-9]+\.[0-9]+$ ]]; then
-          echo "ERROR: iOSVersion '$iOSVersion' does not match expected format X.Y"
+        if [[ ! "$IOS_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+          echo "ERROR: iOSVersion does not match expected format X.Y"
           exit 1
         fi
-        echo "validatedFrameworkVersion=$frameworkVersion" >> $GITHUB_ENV
-        echo "validatedIOSVersion=$iOSVersion" >> $GITHUB_ENV
+        echo "validatedFrameworkVersion=$FRAMEWORK_VERSION" >> "$GITHUB_ENV"
+        echo "validatedIOSVersion=$IOS_VERSION" >> "$GITHUB_ENV"
     - name: Determine iOSVersion
       id: iOSVersion
       if: github.event_name != 'workflow_dispatch'
