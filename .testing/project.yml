@@ -5,7 +5,7 @@ options:
   groupSortPosition: top
   generateEmptyDirectories: true
   deploymentTarget:
-    iOS: "14.0"
+    iOS: "26.0"
 
 targets:
 
