@@ -26,7 +26,7 @@ To add `:sha256` integrity digests to the new podspecs (**required; requires net
 make add_sha256 VERSION=6.1.0 ROOT_URL=https://rbsc.repositories.cloud.sap/nexus3/repository/<nexus-repo-id>/ios
 ```
 
-This downloads each xcframework zip, computes its SHA256, and patches `spec.source` in-place so CocoaPods can verify the download. The `ROOT_URL` must point to the Nexus repository that hosts the release artifacts for the given version — check the existing podspecs for the correct repo ID.
+This downloads each xcframework zip, computes its SHA256, and patches `spec.source` in-place so CocoaPods can verify the download. The command is implemented in `scripts/add_sha256.sh`. It is idempotent (an existing `:sha256` is replaced, never duplicated) and all-or-nothing (if any download fails, no podspec is modified). The `ROOT_URL` must point to the Nexus repository that hosts the release artifacts for the given version — check the existing podspecs for the correct repo ID.
 
 To download the zip files (for verification; **requires netrc**)
 
