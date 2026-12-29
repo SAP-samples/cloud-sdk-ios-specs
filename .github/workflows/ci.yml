@@ -80,6 +80,7 @@ jobs:
         fi
         echo "validatedFrameworkVersion=$FRAMEWORK_VERSION" >> "$GITHUB_ENV"
         echo "validatedIOSVersion=$IOS_VERSION" >> "$GITHUB_ENV"
+        echo "majorMinorVersion=$(echo "$FRAMEWORK_VERSION" | cut -d '.' -f 1-2)" >> "$GITHUB_ENV"
     - name: Determine iOSVersion
       id: iOSVersion
       if: github.event_name != 'workflow_dispatch'
@@ -177,9 +178,5 @@ jobs:
         cd .testing
         frameworkVersion="$majorMinorVersion"
         echo "Framework major.minor version: $frameworkVersion"
-        if [ "$frameworkVersion" = "26.1" ] || [ "$frameworkVersion" = "26.4" ] || [ "$frameworkVersion" = "26.8" ]; then
-          echo "Building for arm64 only (framework 26.1, 26.4 or 26.8)"
-          xcodebuild -workspace TestApp.xcworkspace -scheme 'TestApp' -sdk iphonesimulator -destination 'generic/platform=iOS Simulator,OS=latest,name=iPhone 16' clean build ARCHS=arm64
-        else
-          xcodebuild -workspace TestApp.xcworkspace -scheme 'TestApp' -sdk iphonesimulator -destination 'generic/platform=iOS Simulator,OS=latest,name=iPhone 16' clean build
-        fi
+        # arm64 only: the frameworks' simulator slices no longer include x86_64
+        xcodebuild -workspace TestApp.xcworkspace -scheme 'TestApp' -sdk iphonesimulator -destination 'generic/platform=iOS Simulator,OS=latest,name=iPhone 16' clean build ARCHS=arm64
