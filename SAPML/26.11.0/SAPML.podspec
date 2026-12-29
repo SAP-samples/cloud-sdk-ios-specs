@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP BTP SDK for iOS - SAPML Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPML/26.11.0/SAPML-26.11.0-Release.xcframework.zip', :sha256 => 'c4ba96131ce0d3f61f8f3af86f17aa23f8442b23acb6d92cf85800b057ec199c', :sha256 => '' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPML/26.11.0/SAPML-26.11.0-Release.xcframework.zip', :sha256 => 'f9c627ef9f654945ddf5c8cfaf5e0ac4a5818be652e9187a597ca1878b6a5f0f' }
     spec.vendored_frameworks  = 'SAPML.xcframework'
     spec.framework            = 'SAPML'
     spec.dependency  'SAPCommon', '26.11.0'

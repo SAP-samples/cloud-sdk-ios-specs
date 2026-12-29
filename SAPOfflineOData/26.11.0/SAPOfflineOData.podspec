@@ -6,7 +6,7 @@ Pod::Spec.new do |spec|
     spec.authors              = 'SAP SE'
     spec.summary              = 'SAP BTP SDK for iOS - SAPOfflineOData Framework'
     spec.documentation_url    = 'https://help.sap.com/viewer/p/SAP_CLOUD_PLATFORM_SDK_FOR_IOS'
-    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPOfflineOData/26.11.0/SAPOfflineOData-26.11.0-Release.xcframework.zip', :sha256 => 'a230367c52004d9b2139778eb154c28b5aa035c0407a6e310c3856ad34f101e3', :sha256 => '' }
+    spec.source               = { :http => 'https://rbsc.repositories.cloud.sap/nexus3/repository/maven73554900100900010451/ios/SAPOfflineOData/26.11.0/SAPOfflineOData-26.11.0-Release.xcframework.zip', :sha256 => 'cc60608119bd84b3c3b149f29bcf07099dd17527ebd2c77c1f417ca71851610b' }
     spec.vendored_frameworks  = 'SAPOfflineOData.xcframework'
     spec.framework            = 'SAPOfflineOData'
     spec.dependency  'SAPOData', '26.11.0'
