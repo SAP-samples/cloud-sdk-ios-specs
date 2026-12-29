@@ -39,6 +39,7 @@ jobs:
       if: github.event_name != 'workflow_dispatch'
       with:
         json: true
+        escape_json: false # default (true) backslash-escapes quotes, which jq cannot parse
     - name: Determine relevant podspec versions (based on changed files)
       id: frameworkVersion
       if: github.event_name != 'workflow_dispatch'
@@ -46,11 +47,41 @@ jobs:
         ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
       run: |
         relevantVersion=26.8.0 # safeguard in case no podspec file(s) were changed
+        versionFound=false
+        foundVersions=""      # one detected version per line (may contain duplicates)
+        unparsedPodspecs=""   # changed *.podspec files that are not in an X.Y.Z folder
+        # Run jq outside of process substitution so a parse error fails the step (bash -e)
+        files=$(echo "$ALL_CHANGED_FILES" | jq -r '.[]')
         while IFS= read -r file; do
+          [ -z "${file}" ] && continue
           lastVersion=$(echo "${file}" | cut -d / -f 2)
-          [[ $lastVersion =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && relevantVersion=$lastVersion
+          if [[ $lastVersion =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            relevantVersion=$lastVersion
+            versionFound=true
+            foundVersions+="${lastVersion}"$'\n'
+          elif [[ $file == *.podspec ]]; then
+            unparsedPodspecs+="${file}"$'\n'
+          fi
           echo "File checked: ${file}."
-        done < <(echo "$ALL_CHANGED_FILES" | jq -r '.[]')
+        done <<< "$files"
+        # Pull requests must not silently verify a different version than the one they change.
+        # (PRs without any podspec change keep the fallback below as a smoke test.)
+        if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+          if [ -n "$unparsedPodspecs" ]; then
+            echo "::error::Changed podspec file(s) are not located in an X.Y.Z version folder, cannot determine framework version:"
+            printf '%s' "$unparsedPodspecs"
+            exit 1
+          fi
+          distinctVersions=$(printf '%s' "$foundVersions" | sort -u)
+          if [ "$(printf '%s\n' "$distinctVersions" | grep -c .)" -gt 1 ]; then
+            echo "::error::Pull request changes more than one framework version, only one can be verified per run:"
+            printf '%s\n' "$distinctVersions"
+            exit 1
+          fi
+        fi
+        if [ "$versionFound" != "true" ]; then
+          echo "::warning::No changed podspec version folder found; falling back to ${relevantVersion}"
+        fi
         echo ${relevantVersion}
         echo "determinedFrameworkVersion=$relevantVersion" >> $GITHUB_ENV
     - name: Comment on PR if no framework version can be determined
@@ -76,6 +107,10 @@ jobs:
         fi
         if [[ ! "$IOS_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
           echo "ERROR: iOSVersion does not match expected format X.Y"
+          exit 1
+        fi
+        if [ ! -f "SAPCommon/$FRAMEWORK_VERSION/SAPCommon.podspec" ]; then
+          echo "ERROR: No podspec found for frameworkVersion $FRAMEWORK_VERSION (expected SAPCommon/$FRAMEWORK_VERSION/SAPCommon.podspec)"
           exit 1
         fi
         echo "validatedFrameworkVersion=$FRAMEWORK_VERSION" >> "$GITHUB_ENV"
