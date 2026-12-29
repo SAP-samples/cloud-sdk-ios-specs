@@ -40,6 +40,7 @@ jobs:
       with:
         json: true
         escape_json: false # default (true) backslash-escapes quotes, which jq cannot parse
+        safe_output: false # default (true) backslash-escapes chars like ()&;$ and non-ASCII, producing invalid JSON; safe because output is passed via env, not interpolated
     - name: Determine relevant podspec versions (based on changed files)
       id: frameworkVersion
       if: github.event_name != 'workflow_dispatch'
