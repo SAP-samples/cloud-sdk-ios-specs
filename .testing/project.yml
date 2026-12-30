@@ -5,7 +5,7 @@ options:
   groupSortPosition: top
   generateEmptyDirectories: true
   deploymentTarget:
-    iOS: "14.0"
+    iOS: "26.0"
 
 targets:
 
@@ -17,5 +17,7 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: "com.sap.samples.cloud.sdk.ios.specs.TestApp"
       GENERATE_INFOPLIST_FILE: true
+      # The frameworks' simulator slices are arm64 only (no x86_64)
+      ARCHS: arm64
 
     sources: [TestApp]
