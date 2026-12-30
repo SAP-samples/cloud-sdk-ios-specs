@@ -1,12 +1,12 @@
-platform :ios, '15.0'
+platform :ios, '26.0'
 use_frameworks!
 
 target 'TestApp' do
- pod 'SAPCommon', :podspec => "../SAPCommon/9.0.1/SAPCommon.podspec"
- pod 'SAPFoundation', :podspec => "../SAPFoundation/9.0.1/SAPFoundation.podspec"
- pod 'SAPFiori', :podspec => "../SAPFiori/9.0.1/SAPFiori.podspec"
- pod 'SAPFioriFlows', :podspec => "../SAPFioriFlows/9.0.1/SAPFioriFlows.podspec"
- pod 'SAPOData', :podspec => "../SAPOData/9.0.1/SAPOData.podspec"
- pod 'SAPOfflineOData', :podspec => "../SAPOfflineOData/9.0.1/SAPOfflineOData.podspec"
- pod 'SAPML', :podspec => "../SAPML/9.0.1/SAPML.podspec"
+  pod 'SAPCommon',       :podspec => '../SAPCommon/26.11.0/SAPCommon.podspec'
+  pod 'SAPFoundation',   :podspec => '../SAPFoundation/26.11.0/SAPFoundation.podspec'
+  pod 'SAPFiori',        :podspec => '../SAPFiori/26.11.0/SAPFiori.podspec'
+  pod 'SAPFioriFlows',   :podspec => '../SAPFioriFlows/26.11.0/SAPFioriFlows.podspec'
+  pod 'SAPOData',        :podspec => '../SAPOData/26.11.0/SAPOData.podspec'
+  pod 'SAPOfflineOData', :podspec => '../SAPOfflineOData/26.11.0/SAPOfflineOData.podspec'
+  pod 'SAPML',           :podspec => '../SAPML/26.11.0/SAPML.podspec'
 end
